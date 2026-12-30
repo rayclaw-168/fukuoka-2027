@@ -68,7 +68,7 @@ fieldset{border:0;margin:0;padding:0}legend,.lb{display:block;padding:0;margin-b
 <fieldset><legend>想住哪種房？</legend><div class="seg"><label><input type="radio" name="room" id="r1" value="雙人房">雙人房</label><label><input type="radio" name="room" id="r2" value="三人房或四人房">三、四人房</label><label><input type="radio" name="room" id="r3" value="單人房">單人房（補差價）</label><label><input type="radio" name="room" id="r4" value="都可以">都可以</label></div></fieldset>
 <div class="two"><div><label class="lb" for="m">想和誰同房？</label><input type="text" id="m" maxlength="40" placeholder="沒有就留空"></div><div><label class="lb" for="x">還有什麼要說的？</label><input type="text" id="x" maxlength="200" placeholder="其他日期、不吃的東西"></div></div>
 </div>
-<div><small>只有主揪看得到你填的內容。填錯了可以用同一個名字再送出一次。</small><p id="fe" role="alert"></p><div class="go"><button id="cp">送出報名</button></div></div></form>
+<div><small>只有主揪看得到你填的內容。填錯了可以用同一支手機、同一個名字再送出一次。</small><p id="fe" role="alert"></p><div class="go"><button id="cp">送出報名</button></div></div></form>
 <div id="out" hidden tabindex="-1"><strong id="msg" role="status"></strong><p id="sum"></p><div class="go"><button id="again" type="button" class="alt">修改我的報名</button></div></div>
 </div></main>
 
@@ -78,6 +78,7 @@ footer{padding:28px max(4vw,16px) 40px;font-size:13px;line-height:1.7;color:var(
 <footer><div class="in">照片來自維基共享資源，已裁切。<a href="https://commons.wikimedia.org/wiki/File:Night_view_of_Fukuoka_from_Atago_jinja.jpg">主圖</a>：Muneaki（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Dazaifu_Tenman-g%C5%AB_20230225_09.jpg">太宰府</a>：先従隗始（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E5%A4%95%E6%9A%AE%E3%82%8C%E3%81%AE%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6.jpg">糸島</a>：yk（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Yanagawa-kawakudari.jpg">柳川</a>：みんと（公有領域）、<a href="https://commons.wikimedia.org/wiki/File:Lake_Kinrin_with_Morning_fog.jpg">由布院</a>：Tzu-hsun, Hsu（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85%E6%AD%A3%E9%9D%A2.jpg">門司港</a>：jason199567（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Canalcityhakata2019.jpg">博多</a>：Fukuoka Photo（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Hakata-style_ramen.jpg">拉麵</a>：Masahiko OHKUBO（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Karashimentaiko_001.jpg">明太子</a>：Ocdp（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E8%9F%BB%E6%9C%88_%E3%82%82%E3%81%A4%E9%8D%8B.jpg">牛腸鍋</a>：Indiana jo（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Chicken_hot_pot_and_brown_rice_with_Takana_greens_%E9%B6%8F%E9%8D%8B%E3%81%A8%E9%AB%98%E8%8F%9C%E9%A3%AF.jpg">雞肉鍋（示意）</a>：naotakem（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>）</div></footer>
 <script>
 {
+const KEY=(()=>{const g=()=>(crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join(''));try{let k=localStorage.getItem('fk-key');if(!k){k=g();localStorage.setItem('fk-key',k)}return k}catch(e){return g()}})();
 const API='https://script.google.com/macros/s/AKfycbzMIOac_3QfFLG9IF9FvMSzkfQ7IElfyxnNnV4zqfJMrp5hXSjSheZI0ZVImbvj0kYeLA/exec';
 const $=i=>document.getElementById(i),f=$('f'),TAG='【福岡報名】';
 const K=[['n','姓名'],['join','參加'],['comp','攜伴'],['dates','日期'],['budget','預算'],['room','房型'],['mate','同房'],['go','想去'],['note','備註']];
@@ -109,8 +110,8 @@ const check=()=>{addPlace();const r=read(),go=r.join===YES;
  if(go&&!r.dates)return fail($('dt'),'請至少選一個日期；都不行的話，請選「這三個日期都不行」。');clear();return r};
 f.addEventListener('submit',e=>{e.preventDefault();const r=check();if(!r)return;const b=$('cp');$('fe').textContent='';b.disabled=true;b.textContent='送出中…';
  const end=()=>{b.disabled=false;b.textContent='送出報名'};
- fetch(API,{method:'POST',body:JSON.stringify(r)}).then(x=>x.json()).then(j=>{if(!j.ok)throw 0;(()=>{end();$('msg').textContent=r.join===YES?'報名完成！':'收到，這次先不算你。';$('sum').textContent=text(r).split('\n').slice(1).join('\n');f.hidden=true;$('out').hidden=false;$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'center'})})()})
- .catch(()=>{end();$('fe').textContent='沒有送出成功，請檢查網路後再按一次。你填的內容還在。'})});
+ fetch(API,{method:'POST',body:JSON.stringify({...r,k:KEY})}).then(x=>x.json()).then(j=>{if(!j.ok)throw{m:j.error};(()=>{end();$('msg').textContent=r.join===YES?'報名完成！':'收到，這次先不算你。';$('sum').textContent=text(r).split('\n').slice(1).join('\n');f.hidden=true;$('out').hidden=false;$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'center'})})()})
+ .catch(e=>{end();$('fe').textContent=e&&e.m?e.m:'沒有送出成功，請檢查網路後再按一次。你填的內容還在。'})});
 $('again').onclick=()=>{$('out').hidden=true;f.hidden=false;$('cp').textContent='重新送出';$('n').focus({preventScroll:true});f.scrollIntoView()};
 drawOwn();
 
