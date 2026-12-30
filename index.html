@@ -1,81 +1,254 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 福岡旅行報名</title>
-<meta property="og:title" content="2027 福岡旅行報名">
-<meta property="og:description" content="2027 年秋天，五天四夜。填名字、選日期，一分鐘報完名。">
+<meta name="description" content="2027 年秋天，福岡五天四夜。博多、太宰府、糸島、由布院，一分鐘線上報名。">
+<meta property="og:title" content="2027 福岡五天四夜｜團員招募中">
+<meta property="og:description" content="博多・太宰府・糸島・由布院。三個出發日期任你選，一分鐘線上報名。">
 <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:Redirect/file/Night%20view%20of%20Fukuoka%20from%20Atago%20jinja.jpg?width=1200">
-<base target="_blank">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto&#43;Sans&#43;TC:wght@400;500;700&amp;family=Noto&#43;Serif&#43;TC:wght@700;900&amp;display=swap">
+<meta name="theme-color" content="#0e1033">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e0402a'/%3E%3Cpath d='M14 24h36M18 24v26M46 24v26M12 16h40' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
-:root{color-scheme:light;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--btn:#b4261f;--bg:#fff;--card:#fff;--tint:#f0f0f6;--ink:#1d1b33;--soft:#5f5d75;--line:#86849a;--hair:#d8d7e2;--on:#241f5a;--onink:#fff;--red:#b4261f;--bar:#d8d7e2}
-@supports(color:light-dark(red,red)){:root{color-scheme:light dark;--bg:light-dark(#fff,#121122);--card:light-dark(#fff,#1f1d35);--tint:light-dark(#f0f0f6,#1f1d35);--ink:light-dark(#1d1b33,#f7f1f2);--soft:light-dark(#5f5d75,#b9b7cf);--line:light-dark(#86849a,#7d7a9a);--hair:light-dark(#d8d7e2,#3e3b5a);--on:light-dark(#241f5a,#dfdcff);--onink:light-dark(#fff,#1c1848);--red:light-dark(#b4261f,#ff9a86);--bar:light-dark(#d8d7e2,#3e3b5a)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}}
+:root{color-scheme:light;--navy:#0e1033;--navy2:#1b1f5c;--red:#e0402a;--red2:#c22e19;--paper:#f3f4f9;--card:#fff;--ink:#15172e;--soft:#5d6080;--line:#d5d7e5;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--r:16px;--shadow:0 1px 2px rgba(14,16,51,.06),0 12px 32px -12px rgba(14,16,51,.18)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
-.in{max-width:860px;margin:auto}h1,h2,h3{line-height:1.25;margin:0;font-weight:700;font-family:var(--serif)}p{margin:6px 0}img{max-width:100%}
-button{font:700 17px/1.4 var(--sans);min-height:52px;padding:10px 26px;border-radius:10px;border:1px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer}button:disabled{opacity:.5}
-button.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.2}p{margin:0}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding:0 max(20px,4vw)}
+button{font:700 16px/1.3 var(--sans);cursor:pointer}
+:focus-visible,label.fv{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 導覽列 */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s,box-shadow .25s}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:900 19px/1 var(--serif);letter-spacing:.04em}
+nav .logo svg{width:30px;height:30px}
+nav.solid{background:rgba(14,16,51,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px -10px rgba(0,0,0,.5)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border:0;transition:background .2s,transform .2s}
+.pill:hover{background:var(--red2)}.pill:active{transform:scale(.97)}
+.pill.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pill.ghost:hover{background:rgba(255,255,255,.24)}
+
+/* 主視覺 */
+.hero{position:relative;min-height:min(100svh,860px);display:flex;align-items:flex-end;color:#fff;background:#0b0a24 url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Night%20view%20of%20Fukuoka%20from%20Atago%20jinja.jpg?width=1920') 22% 60%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,51,.55) 0,rgba(14,16,51,0) 28%,rgba(14,16,51,.15) 50%,rgba(14,16,51,.92) 100%)}
+.hero .in{position:relative;width:100%;padding-top:110px;padding-bottom:clamp(36px,6vw,72px)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:500;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tag i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero h1{font:900 clamp(84px,17vw,184px)/.95 var(--serif);margin:18px 0 8px;letter-spacing:.02em;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.hero h1 small{display:block;font:700 clamp(20px,3vw,30px)/1.3 var(--sans);letter-spacing:.06em;margin-top:14px;text-shadow:none}
+.route{font-size:clamp(16px,2vw,19px);opacity:.92;margin-bottom:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;max-width:640px;border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.25);margin-bottom:28px}
+.facts div{background:rgba(14,16,51,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 16px}
+.facts span{display:block;font-size:13px;opacity:.8}
+.facts b{display:block;font-size:clamp(16px,2.2vw,20px);line-height:1.35}
+.cta{display:flex;flex-wrap:wrap;gap:12px}.cta .pill{min-height:54px;padding:0 30px;font-size:17px}
+@media(max-width:600px){.hero{background-position:14% 100%;background-size:auto 118%}}
+
+/* 亮點 */
+.why{background:var(--navy);color:#fff;padding:clamp(40px,6vw,64px) 0}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.why li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+.why svg{width:52px;height:52px;padding:12px;border-radius:14px;background:rgba(255,255,255,.08);color:#ff8a73}
+.why b{display:block;font-size:18px;margin-bottom:2px}.why p{color:#c3c5e4;font-size:15px}
+
+/* 報名 */
+#signup{padding:clamp(48px,7vw,88px) 0 40px}
+.head{text-align:center;margin-bottom:32px}
+.head h2{font:900 clamp(30px,5vw,44px)/1.15 var(--serif)}
+.head p{color:var(--soft);margin-top:8px}
+#f{max-width:760px;margin:0 auto;display:grid;gap:20px}
+#trip{display:grid;gap:20px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(22px,4vw,34px);display:grid;gap:26px}
+.step{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font:700 21px/1.3 var(--sans)}
+.step i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:700 16px/1 var(--sans);font-style:normal}
+.step small{font-size:14px;font-weight:400;color:var(--soft)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lb{display:block;padding:0;margin-bottom:10px;font-weight:700;font-size:17px}
+legend small,.lb small{font-weight:400;color:var(--soft);font-size:14px;margin-left:6px}
 input[type=radio],input[type=checkbox]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-input[type=text],textarea{width:100%;font:17px/1.5 var(--sans);padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}::placeholder{color:var(--soft);opacity:1}
-:focus-visible,label.fv{outline:3px solid var(--red);outline-offset:3px}[hidden]{display:none!important}small{font-size:15px;color:var(--soft)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+input[type=text]{width:100%;font:17px/1.5 var(--sans);padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 4px rgba(27,31,92,.12)}
+::placeholder{color:#9597b0;opacity:1}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg label{position:relative;flex:1 1 120px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 14px;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:500;transition:border-color .2s,background .2s,color .2s}
+.seg label:hover{border-color:#9ea1c4}
+.seg label.on{border-color:var(--navy);background:var(--navy);color:#fff;font-weight:700}
+.seg label.on::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.big2 label{min-height:60px;font-size:17px}
+.note{font-size:14px;color:var(--soft);margin-top:8px}.note b{color:var(--ink)}
+
+/* 登機證日期 */
+.tks{display:grid;gap:12px}
+.tk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;border-radius:14px;background:#fff;border:1.5px solid var(--line);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.tk:hover{border-color:#9ea1c4}
+.tk .main{padding:16px 18px;display:block}
+.tk .rt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.06em}
+.tk .rt svg{width:16px;height:16px;color:var(--red)}
+.tk .dd{display:flex;align-items:baseline;gap:12px;font:900 clamp(26px,6vw,34px)/1.15 var(--serif);margin:4px 0 2px}
+.tk .dd i{flex:1;border-top:2px dotted currentColor;opacity:.35;transform:translateY(-8px)}
+.tk .wk{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.tk .tx{display:block;font-size:14px;margin-top:8px}
+.tk .stub{position:relative;display:grid;place-content:center;text-align:center;font-size:13px;line-height:1.3;background:var(--paper);border-left:2px dashed var(--line)}
+.tk .stub b{display:block;font:900 34px/1.1 var(--serif);color:var(--red)}
+.tk.on{border-color:var(--navy);box-shadow:0 10px 28px -12px rgba(14,16,51,.5)}
+.tk.on .main{background:var(--navy);color:#fff}.tk.on .rt,.tk.on .wk{color:#b9bce0}
+.tk.on .stub{background:var(--red);color:#fff;border-left-color:rgba(255,255,255,.7)}.tk.on .stub b{color:#fff}
+
+/* 景點卡 */
+.sub{font-size:15px;font-weight:700;color:var(--soft);margin:0 0 10px}
+.pls{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px){.pls{grid-template-columns:repeat(3,minmax(0,1fr))}.pls.f{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pl{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/5;color:#fff;background:#222;transition:box-shadow .2s,transform .2s}
+.pl:hover{transform:translateY(-2px)}
+.pl .ph{position:absolute;inset:0;display:block;transition:transform .5s}
+.pl:hover .ph{transform:scale(1.05)}
+.pl span{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;background:linear-gradient(180deg,rgba(8,8,24,0),rgba(8,8,24,.88))}
+.pl b{display:block;font-size:18px;line-height:1.3}.pl small{display:block;font-size:13px;opacity:.9;line-height:1.4}
+.pl::after{content:"";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.3);transition:background .2s}
+.pl.on{box-shadow:0 0 0 4px var(--red)}
+.pl.on::after{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.pls.f .pl{aspect-ratio:1}
+#pls{display:flex;flex-wrap:wrap;gap:8px}#pls:empty{display:none}
+.own{display:inline-flex;align-items:center;background:var(--navy);color:#fff;border-radius:999px;padding-left:16px;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.own button{flex:none;width:40px;height:40px;padding:0;font-size:20px;background:none;border:0;color:inherit}
+.ad{display:flex;gap:10px;margin-top:10px}.ad button{flex:none;min-height:50px;padding:0 20px;border-radius:12px;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+.ad button:hover{background:var(--navy);color:#fff}
+#np-msg{color:var(--red);font-size:14px;margin-top:6px}#np-msg:empty{display:none}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+
+/* 錯誤 */
+#err{color:var(--red2);font-weight:700;margin-top:10px;font-size:15px}
+.bad .seg label,.bad .tk,.bad input[type=text]{border-color:var(--red);background:#fff5f3}
+
+/* 送出列 */
+.bar{position:sticky;bottom:0;z-index:10;margin:0 calc(-1 * max(20px,4vw));padding:14px max(20px,4vw) calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -10px 30px -18px rgba(14,16,51,.45);border-radius:18px 18px 0 0}
+@media(min-width:800px){.bar{margin:0;border-radius:18px;bottom:16px;padding:16px 22px}}
+.bar .row{display:flex;align-items:center;gap:16px}
+.bar .pg{flex:1;min-width:0}
+.bar .pg p{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .pg p b{color:var(--ink)}
+.track{height:6px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--red),#ff8a5c);transition:width .35s}
+#cp{flex:none;min-height:54px;padding:0 30px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:17px;box-shadow:0 8px 20px -8px rgba(224,64,42,.7)}
+#cp:hover{background:var(--red2)}#cp:disabled{opacity:.6}
+#fe{color:var(--red2);font-weight:700;font-size:15px;margin-top:8px}#fe:empty{display:none}
+.priv{text-align:center;font-size:13px;color:var(--soft)}
+
+/* 完成確認單 */
+#out{max-width:620px;margin:0 auto;border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--shadow);outline:0}
+.bp-h{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:18px 24px}
+.bp-h b{font:900 20px/1.2 var(--serif)}.bp-h span{font-size:14px;opacity:.8}
+.bp-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px 6px}
+.bp-r div b{display:block;font:900 40px/1 var(--serif)}.bp-r div span{font-size:13px;color:var(--soft)}
+.bp-r svg{flex:1;height:24px;color:var(--red)}
+.bp-b{padding:10px 24px 24px;border-bottom:2px dashed var(--line)}
+#msg{display:block;font:900 26px/1.3 var(--serif);color:var(--red);margin:8px 0}
+#sum{white-space:pre-line;overflow-wrap:anywhere;color:var(--ink);font-size:15px;line-height:1.9}
+.bp-f{padding:18px 24px 24px;display:grid;gap:12px}
+.bp-f p{font-size:14px;color:var(--soft)}
+.bp-f .row{display:flex;flex-wrap:wrap;gap:10px}
+.bp-f .row button{flex:1 1 180px;min-height:50px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+.bp-f .row button.pri{background:var(--navy);color:#fff}
+
+/* 頁尾 */
+footer{background:var(--navy);color:#a9acd2;font-size:13px;line-height:1.7;padding:32px 0 calc(40px + env(safe-area-inset-bottom));margin-top:48px}
+footer summary{cursor:pointer;color:#d4d6f0}footer details p{margin-top:8px}
 </style></head><body>
 
-<style>
-header{position:relative;color:#fff;background:#0c0a24 url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Night%20view%20of%20Fukuoka%20from%20Atago%20jinja.jpg?width=1280') 14% 100%/cover;height:clamp(480px,64vw,680px);text-align:right}
-header::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,10,36,.35),rgba(12,10,36,0) 50%)}
-header .in{position:relative;padding:clamp(28px,5vw,60px) 0}header .w{padding:0 max(4vw,16px)}
-h1{font-size:clamp(24px,4vw,36px)}h1 span{display:block;font-size:clamp(92px,18vw,190px);font-weight:900;line-height:1;margin:0 -.03em 12px 0}header p{font-size:18px;margin:6px 0 0}
-</style>
-<header><div class="w"><div class="in"><h1><span>福岡</span>一起去？</h1><p>2027 年秋天，五天四夜</p></div></div></header>
+<nav id="nav"><div class="in">
+<a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e0402a"/><path d="M14 24h36M18 24v26M46 24v26M12 16h40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>福岡 2027</a>
+<a class="pill" href="#signup">立即報名</a>
+</div></nav>
 
-<style>
-main{padding:0 max(4vw,16px)}#f,.trip{display:grid;gap:44px}#f{padding-bottom:48px}
-.top{position:relative;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:clamp(20px,4vw,34px);margin-top:-72px;display:grid;gap:24px;box-shadow:0 18px 40px -14px rgba(20,16,60,.4)}
-fieldset{border:0;margin:0;padding:0}legend,.lb{display:block;padding:0;margin-bottom:12px;font:700 23px/1.3 var(--serif)}legend small,.lb small{font-family:var(--sans);font-weight:400;margin-left:6px}
-.seg{display:flex;flex-wrap:wrap;gap:10px}.seg label{position:relative;flex:1 1 auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:500}.top .seg label{flex:1 1 90px}
-.seg .on{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:700}
-.tks{display:grid;gap:12px}
-.tk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 84px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:17px 0 17px 21px}.tk>*{grid-column:1}
-.big{display:flex;align-items:center;gap:12px;font:700 34px/1.1 var(--serif);padding-right:18px}.big i{flex:1;border-top:1px solid;opacity:.5}
-.wk{display:flex;justify-content:space-between;padding-right:18px;font-size:14px}.tx{font-size:15px;margin-top:6px}
-.stub{grid-column:2;grid-row:1/4;border-left:1px dashed var(--line);display:grid;place-content:center;text-align:center;font-size:14px;line-height:1.3}.stub b{font:700 36px/1.15 var(--serif);color:var(--red)}
-.tk.on{background:var(--on);color:var(--onink);border-color:var(--on)}.tk.on .stub b{color:inherit}
-.tks .seg label{font-size:16px}
-.sub{font-size:18px;margin:24px 0 10px}legend+.sub{margin-top:0}
-.pls{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.pl{position:relative;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
-.ph{display:block;aspect-ratio:3/2}.pl span{padding:10px 14px 13px}.pl b{display:block;font-size:17px;line-height:1.35}.pl small{display:block;font-size:14px;line-height:1.4}
-.pl::after{content:"";position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:7px;border:2px solid #fff;background:rgba(14,12,36,.5)}
-.pl.on{background:var(--on);color:var(--onink);box-shadow:0 0 0 3px var(--on)}.pl.on small{color:inherit}
-.pl.on::after{border-color:var(--btn);background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
-#pls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#pls:empty{display:none}.own{display:flex;align-items:center;background:var(--on);color:var(--onink);border-radius:10px;padding-left:16px;font-weight:700;overflow-wrap:anywhere}.own button{flex:none;width:44px;height:44px;min-height:0;padding:0;font-size:22px;background:none;border:0;color:inherit}
-.ad{display:flex;gap:10px;margin-top:14px}.ad button{flex:none}.two{display:grid;gap:28px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-@media(min-width:700px){.pls{grid-template-columns:repeat(3,minmax(0,1fr))}.pls.f{grid-template-columns:repeat(4,minmax(0,1fr))}}
-#err{color:var(--red);font-weight:700;margin:10px 0 0}.bad .seg label,.bad .tk,.bad input[type=text]{border:2px solid var(--red)}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#cp{flex:1 1 260px;min-height:60px;font-size:19px}
-#out{margin-top:-72px;position:relative;background:var(--on);color:var(--onink);border-radius:14px;padding:24px;margin-bottom:48px}#msg{font-size:20px;line-height:1.4;display:block}#sum{white-space:pre-line;overflow-wrap:anywhere}#fe{color:var(--red);font-weight:700}
-</style>
-<main><div class="in"><form id="f" novalidate>
-<div class="top"><div><label class="lb" for="n">你的名字</label><input type="text" id="n" maxlength="20" autocomplete="name" placeholder="大家認得出來的名字"></div>
-<fieldset><legend>要去嗎？</legend><div class="seg"><label><input type="radio" name="join" id="j1" value="確定參加">要去</label><label><input type="radio" name="join" id="j2" value="這次不參加">這次不去</label></div></fieldset>
+<header class="hero" id="top"><div class="in">
+<span class="tag"><i></i>團員招募中・2027 秋季出發</span>
+<h1>福岡<small>五天四夜，一起去</small></h1>
+<p class="route">博多　・　太宰府　・　糸島　・　由布院</p>
+<div class="facts">
+<div><span>出發日期</span><b>三梯任選</b></div>
+<div><span>天數</span><b>5 天 4 夜</b></div>
+<div><span>預算</span><b>你來決定</b></div>
+</div>
+<div class="cta"><a class="pill" href="#signup">立即報名</a><a class="pill ghost" href="#why">行程亮點</a></div>
+</div></header>
+
+<section class="why" id="why"><div class="in"><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-2-6 2-6-5-2 1 4 5-5 2-2-1-1 1z"/><path d="M3 21h18"/></svg><div><b>台北直飛，約兩小時</b><p>早上出發，中午就在博多吃拉麵。</p></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4M16 7c0-2 2-2 2-4"/></svg><div><b>九州美食之都</b><p>豚骨拉麵、牛腸鍋、水炊雞肉鍋、明太子。</p></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M5 3h14M6 6v15M18 6v15M6 11h12"/></svg><div><b>神社、海岸、溫泉</b><p>太宰府天滿宮、糸島夕陽、由布院溫泉一次走完。</p></div></li>
+</ul></div></section>
+
+<main id="signup"><div class="in">
+<div class="head"><h2>線上報名</h2><p>大約 1 分鐘。填錯了，用同一支手機再填一次就會更新。</p></div>
+
+<form id="f" novalidate>
+<section class="card">
+<h3 class="step"><i>1</i>基本資料</h3>
+<div><label class="lb" for="n">你的名字</label><input type="text" id="n" maxlength="20" autocomplete="name" placeholder="大家認得出來的名字"></div>
+<fieldset><legend>這次要去嗎？</legend><div class="seg big2"><label><input type="radio" name="join" id="j1" value="確定參加">要去</label><label><input type="radio" name="join" id="j2" value="這次不參加">這次不去</label></div></fieldset>
 <fieldset id="br"><legend>會攜伴嗎？</legend><div class="seg"><label><input type="radio" name="bring" id="c1" value="自己去">自己去</label><label><input type="radio" name="bring" id="c2" value="會攜伴">會攜伴</label></div></fieldset>
-<div id="who" hidden><label class="lb" for="w">要帶誰？ <small>多人用「、」隔開</small></label><input type="text" id="w" maxlength="100" placeholder="例如：小華、阿德" aria-describedby="w-n"><p id="w-n"><small>請寫名字，不要只寫「老婆」或「朋友」。你幫他報名後，他就不用再填。</small></p></div></div>
-<div class="trip" id="trip">
-<fieldset id="dt"><legend>哪幾天可以？ <small>可以選很多個</small></legend><div class="tks"><label class="tk"><input type="checkbox" name="dates" id="d1" value="9/11-9/15"><span class="big"><b>9/11</b><i></i><b>9/15</b></span><span class="wk"><span>週六</span><span>週三</span></span><span class="tx">很熱，回程日是中秋節</span><span class="stub">請假<b>2</b>天</span></label><label class="tk"><input type="checkbox" name="dates" id="d2" value="9/25-9/29"><span class="big"><b>9/25</b><i></i><b>9/29</b></span><span class="wk"><span>週六</span><span>週三</span></span><span class="tx">開始轉涼，含教師節</span><span class="stub">請假<b>2</b>天</span></label><label class="tk"><input type="checkbox" name="dates" id="d3" value="10/2-10/6"><span class="big"><b>10/2</b><i></i><b>10/6</b></span><span class="wk"><span>週六</span><span>週三</span></span><span class="tx">較涼，避開台日連假</span><span class="stub">請假<b>3</b>天</span></label><div class="seg"><label><input type="checkbox" name="dates" id="d0" value="都不行">這三個日期都不行</label></div></div></fieldset>
-<fieldset><legend>想去哪裡、吃什麼？ <small>可以選很多個</small></legend><h3 class="sub">地點</h3><div class="pls"><label class="pl"><input type="checkbox" name="go" id="g1" value="太宰府"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Dazaifu%20Tenman-g%C5%AB%2020230225%2009.jpg?width=960') 46.4% 26.1%/128.0% 128.0%"></i><span><b>太宰府</b><small>天滿宮和參道</small></span></label><label class="pl"><input type="checkbox" name="go" id="g2" value="糸島"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%A4%95%E6%9A%AE%E3%82%8C%E3%81%AE%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6.jpg?width=960') 86.8% 43.9%/142.2% 127.3%"></i><span><b>糸島</b><small>海岸和夕陽</small></span></label><label class="pl"><input type="checkbox" name="go" id="g3" value="柳川遊船"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Yanagawa-kawakudari.jpg?width=960') 50.0% 80.6%/150.7% 169.5%"></i><span><b>柳川遊船</b><small>搭小船遊水道</small></span></label><label class="pl"><input type="checkbox" name="go" id="g4" value="由布院或別府"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Lake%20Kinrin%20with%20Morning%20fog.jpg?width=960') 42.9% 40.0%/100.6% 113.2%;filter:brightness(1.35)"></i><span><b>由布院、別府</b><small>泡溫泉、逛老街</small></span></label><label class="pl"><input type="checkbox" name="go" id="g5" value="門司港"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85%E6%AD%A3%E9%9D%A2.jpg?width=960') 50.0% 50.2%/142.2% 142.2%"></i><span><b>門司港</b><small>復古港町</small></span></label><label class="pl"><input type="checkbox" name="go" id="g6" value="天神和博多逛街"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Canalcityhakata2019.jpg?width=960') 39.1% 57.8%/156.1% 131.7%"></i><span><b>天神、博多</b><small>百貨和商店街</small></span></label></div><h3 class="sub">美食</h3><div class="pls f"><label class="pl"><input type="checkbox" name="go" id="g7" value="博多拉麵"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Hakata-style%20ramen.jpg?width=960') 3.5% 98.9%/112.8% 126.8%"></i><span><b>博多拉麵</b><small>豚骨湯配細麵</small></span></label><label class="pl"><input type="checkbox" name="go" id="g8" value="明太子"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Karashimentaiko%20001.jpg?width=960') 70.0% 42.3%/118.5% 118.1%"></i><span><b>明太子</b><small>配飯或當伴手禮</small></span></label><label class="pl"><input type="checkbox" name="go" id="g9" value="牛腸鍋"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/%E8%9F%BB%E6%9C%88%20%E3%82%82%E3%81%A4%E9%8D%8B.jpg?width=960') 8.6% 0.5%/170.7% 192.8%"></i><span><b>牛腸鍋</b><small>牛腸、韭菜、高麗菜</small></span></label><label class="pl"><input type="checkbox" name="go" id="g10" value="水炊雞肉鍋"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Chicken%20hot%20pot%20and%20brown%20rice%20with%20Takana%20greens%20%E9%B6%8F%E9%8D%8B%E3%81%A8%E9%AB%98%E8%8F%9C%E9%A3%AF.jpg?width=960') 50.0% 0.7%/100.6% 150.9%"></i><span><b>水炊雞肉鍋</b><small>雞肉高湯鍋</small></span></label></div>
-<div id="pls"></div><div class="ad"><input type="text" id="np" maxlength="20" placeholder="自己加地點或美食" aria-label="自己加地點或美食" enterkeyhint="done"><button type="button" id="nb">新增</button></div><p id="np-msg" role="status"></p></fieldset>
-<fieldset><legend>一個人的總預算 <small>新台幣，含機票和住宿</small></legend><div class="seg"><label><input type="radio" name="budget" id="b1" value="2 萬以下">2 萬以下</label><label><input type="radio" name="budget" id="b2" value="2-3 萬">2-3 萬</label><label><input type="radio" name="budget" id="b3" value="3-4 萬">3-4 萬</label><label><input type="radio" name="budget" id="b4" value="4 萬以上">4 萬以上</label><label><input type="radio" name="budget" id="b5" value="都可以">都可以</label></div></fieldset>
+<div id="who" hidden><label class="lb" for="w">要帶誰？ <small>多人用「、」隔開</small></label><input type="text" id="w" maxlength="100" placeholder="例如：小華、阿德" aria-describedby="w-n"><p id="w-n" class="note">請寫名字，不要只寫「老婆」或「朋友」。你幫他報名後，他就不用再填。</p></div>
+</section>
+
+<div id="trip">
+<section class="card">
+<h3 class="step"><i>2</i>哪幾天可以？<small>可以選很多個</small></h3>
+<fieldset id="dt"><legend class="sub">點選你能出發的梯次</legend><div class="tks">
+<label class="tk"><input type="checkbox" name="dates" id="d1" value="9/11-9/15"><span class="main"><span class="rt">TPE <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg> FUK　第一梯</span><span class="dd"><b>9/11</b><i></i><b>9/15</b></span><span class="wk"><span>週六出發</span><span>週三回程</span></span><span class="tx">夏末偏熱，回程日剛好是中秋節</span></span><span class="stub">請假<b>2</b>天</span></label>
+<label class="tk"><input type="checkbox" name="dates" id="d2" value="9/25-9/29"><span class="main"><span class="rt">TPE <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg> FUK　第二梯</span><span class="dd"><b>9/25</b><i></i><b>9/29</b></span><span class="wk"><span>週六出發</span><span>週三回程</span></span><span class="tx">開始轉涼，含教師節連假</span></span><span class="stub">請假<b>2</b>天</span></label>
+<label class="tk"><input type="checkbox" name="dates" id="d3" value="10/2-10/6"><span class="main"><span class="rt">TPE <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg> FUK　第三梯</span><span class="dd"><b>10/2</b><i></i><b>10/6</b></span><span class="wk"><span>週六出發</span><span>週三回程</span></span><span class="tx">秋高氣爽，避開台日連假人潮</span></span><span class="stub">請假<b>3</b>天</span></label>
+<div class="seg"><label><input type="checkbox" name="dates" id="d0" value="都不行">這三個日期都不行</label></div>
+</div></fieldset>
+</section>
+
+<section class="card">
+<h3 class="step"><i>3</i>想去哪裡、吃什麼？<small>可以選很多個</small></h3>
+<fieldset><legend class="sub">景點</legend><div class="pls">
+<label class="pl"><input type="checkbox" name="go" id="g1" value="太宰府"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Dazaifu%20Tenman-g%C5%AB%2020230225%2009.jpg?width=960') 46% 30%/cover"></i><span><b>太宰府</b><small>天滿宮和參道</small></span></label>
+<label class="pl"><input type="checkbox" name="go" id="g2" value="糸島"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%A4%95%E6%9A%AE%E3%82%8C%E3%81%AE%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6.jpg?width=960') 80% 45%/cover"></i><span><b>糸島</b><small>海岸和夕陽</small></span></label>
+<label class="pl"><input type="checkbox" name="go" id="g3" value="柳川遊船"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Yanagawa-kawakudari.jpg?width=960') 50% 70%/cover"></i><span><b>柳川遊船</b><small>搭小船遊水道</small></span></label>
+<label class="pl"><input type="checkbox" name="go" id="g4" value="由布院或別府"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Lake%20Kinrin%20with%20Morning%20fog.jpg?width=960') 43% 40%/cover;filter:brightness(1.25)"></i><span><b>由布院、別府</b><small>泡溫泉、逛老街</small></span></label>
+<label class="pl"><input type="checkbox" name="go" id="g5" value="門司港"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85%E6%AD%A3%E9%9D%A2.jpg?width=960') 50% 50%/cover"></i><span><b>門司港</b><small>復古港町</small></span></label>
+<label class="pl"><input type="checkbox" name="go" id="g6" value="天神和博多逛街"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Canalcityhakata2019.jpg?width=960') 40% 55%/cover"></i><span><b>天神、博多</b><small>百貨和商店街</small></span></label>
+</div></fieldset>
+<fieldset><legend class="sub">美食</legend><div class="pls f">
+<label class="pl"><input type="checkbox" name="go" id="g7" value="博多拉麵"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Hakata-style%20ramen.jpg?width=960') 10% 90%/cover"></i><span><b>博多拉麵</b><small>豚骨湯配細麵</small></span></label>
+<label class="pl"><input type="checkbox" name="go" id="g8" value="明太子"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Karashimentaiko%20001.jpg?width=960') 70% 42%/cover"></i><span><b>明太子</b><small>配飯或當伴手禮</small></span></label>
+<label class="pl"><input type="checkbox" name="go" id="g9" value="牛腸鍋"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/%E8%9F%BB%E6%9C%88%20%E3%82%82%E3%81%A4%E9%8D%8B.jpg?width=960') 20% 10%/cover"></i><span><b>牛腸鍋</b><small>牛腸、韭菜、高麗菜</small></span></label>
+<label class="pl"><input type="checkbox" name="go" id="g10" value="水炊雞肉鍋"><i class="ph" style="background:url('https://commons.wikimedia.org/wiki/Special:Redirect/file/Chicken%20hot%20pot%20and%20brown%20rice%20with%20Takana%20greens%20%E9%B6%8F%E9%8D%8B%E3%81%A8%E9%AB%98%E8%8F%9C%E9%A3%AF.jpg?width=960') 50% 5%/cover"></i><span><b>水炊雞肉鍋</b><small>雞肉高湯鍋</small></span></label>
+</div></fieldset>
+<div><p class="sub">還想去別的？</p><div id="pls"></div><div class="ad"><input type="text" id="np" maxlength="20" placeholder="例如：能古島、屋台" aria-label="自己加地點或美食" enterkeyhint="done"><button type="button" id="nb">＋ 新增</button></div><p id="np-msg" role="status"></p></div>
+</section>
+
+<section class="card">
+<h3 class="step"><i>4</i>預算和住宿</h3>
+<fieldset><legend>一個人的總預算 <small>新台幣，含機票和住宿</small></legend><div class="seg"><label><input type="radio" name="budget" id="b1" value="2 萬以下">2 萬以下</label><label><input type="radio" name="budget" id="b2" value="2-3 萬">2–3 萬</label><label><input type="radio" name="budget" id="b3" value="3-4 萬">3–4 萬</label><label><input type="radio" name="budget" id="b4" value="4 萬以上">4 萬以上</label><label><input type="radio" name="budget" id="b5" value="都可以">都可以</label></div></fieldset>
 <fieldset><legend>想住哪種房？</legend><div class="seg"><label><input type="radio" name="room" id="r1" value="雙人房">雙人房</label><label><input type="radio" name="room" id="r2" value="三人房或四人房">三、四人房</label><label><input type="radio" name="room" id="r3" value="單人房">單人房（補差價）</label><label><input type="radio" name="room" id="r4" value="都可以">都可以</label></div></fieldset>
 <div class="two"><div><label class="lb" for="m">想和誰同房？</label><input type="text" id="m" maxlength="40" placeholder="沒有就留空"></div><div><label class="lb" for="x">還有什麼要說的？</label><input type="text" id="x" maxlength="200" placeholder="其他日期、不吃的東西"></div></div>
+</section>
 </div>
-<div><small>只有主揪看得到你填的內容。填錯了可以用同一支手機、同一個名字再送出一次。</small><p id="fe" role="alert"></p><div class="go"><button id="cp">送出報名</button></div></div></form>
-<div id="out" hidden tabindex="-1"><strong id="msg" role="status"></strong><p id="sum"></p><div class="go"><button id="again" type="button" class="alt">修改我的報名</button></div></div>
+
+<p class="priv">只有主揪看得到你填的內容。</p>
+<div class="bar"><div class="row"><div class="pg"><p id="pgt">還差：<b>名字</b></p><div class="track"><i id="pgb"></i></div></div><button id="cp">送出報名</button></div><p id="fe" role="alert"></p></div>
+</form>
+
+<div id="out" hidden tabindex="-1">
+<div class="bp-h"><b>報名確認單</b><span>2027 福岡五天四夜</span></div>
+<div class="bp-r"><div><b>TPE</b><span>台北</span></div><svg viewBox="0 0 120 24" fill="none" aria-hidden="true"><path d="M2 12h100" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path d="M118 12l-12-7v14z" fill="currentColor"/></svg><div style="text-align:right"><b>FUK</b><span>福岡</span></div></div>
+<div class="bp-b"><strong id="msg" role="status"></strong><p id="sum"></p></div>
+<div class="bp-f"><p>要修改的話，用這支手機按「修改我的報名」，改完再送出就會更新。</p><div class="row"><button id="again" type="button">修改我的報名</button><button id="share" type="button" class="pri">分享報名網址給朋友</button></div></div>
+</div>
 </div></main>
 
-<style>
-footer{padding:28px max(4vw,16px) 40px;font-size:13px;line-height:1.7;color:var(--soft)}footer a{color:inherit}
-</style>
-<footer><div class="in">照片來自維基共享資源，已裁切。<a href="https://commons.wikimedia.org/wiki/File:Night_view_of_Fukuoka_from_Atago_jinja.jpg">主圖</a>：Muneaki（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Dazaifu_Tenman-g%C5%AB_20230225_09.jpg">太宰府</a>：先従隗始（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E5%A4%95%E6%9A%AE%E3%82%8C%E3%81%AE%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6.jpg">糸島</a>：yk（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Yanagawa-kawakudari.jpg">柳川</a>：みんと（公有領域）、<a href="https://commons.wikimedia.org/wiki/File:Lake_Kinrin_with_Morning_fog.jpg">由布院</a>：Tzu-hsun, Hsu（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85%E6%AD%A3%E9%9D%A2.jpg">門司港</a>：jason199567（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Canalcityhakata2019.jpg">博多</a>：Fukuoka Photo（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Hakata-style_ramen.jpg">拉麵</a>：Masahiko OHKUBO（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Karashimentaiko_001.jpg">明太子</a>：Ocdp（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E8%9F%BB%E6%9C%88_%E3%82%82%E3%81%A4%E9%8D%8B.jpg">牛腸鍋</a>：Indiana jo（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Chicken_hot_pot_and_brown_rice_with_Takana_greens_%E9%B6%8F%E9%8D%8B%E3%81%A8%E9%AB%98%E8%8F%9C%E9%A3%AF.jpg">雞肉鍋（示意）</a>：naotakem（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>）</div></footer>
+<footer><div class="in">
+<details><summary>照片來源（維基共享資源，已裁切）</summary><p><a href="https://commons.wikimedia.org/wiki/File:Night_view_of_Fukuoka_from_Atago_jinja.jpg">主圖</a>：Muneaki（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Dazaifu_Tenman-g%C5%AB_20230225_09.jpg">太宰府</a>：先従隗始（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E5%A4%95%E6%9A%AE%E3%82%8C%E3%81%AE%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6.jpg">糸島</a>：yk（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Yanagawa-kawakudari.jpg">柳川</a>：みんと（公有領域）、<a href="https://commons.wikimedia.org/wiki/File:Lake_Kinrin_with_Morning_fog.jpg">由布院</a>：Tzu-hsun, Hsu（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85%E6%AD%A3%E9%9D%A2.jpg">門司港</a>：jason199567（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Canalcityhakata2019.jpg">博多</a>：Fukuoka Photo（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Hakata-style_ramen.jpg">拉麵</a>：Masahiko OHKUBO（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Karashimentaiko_001.jpg">明太子</a>：Ocdp（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:%E8%9F%BB%E6%9C%88_%E3%82%82%E3%81%A4%E9%8D%8B.jpg">牛腸鍋</a>：Indiana jo（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）、<a href="https://commons.wikimedia.org/wiki/File:Chicken_hot_pot_and_brown_rice_with_Takana_greens_%E9%B6%8F%E9%8D%8B%E3%81%A8%E9%AB%98%E8%8F%9C%E9%A3%AF.jpg">雞肉鍋（示意）</a>：naotakem（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>）</p></details>
+</div></footer>
+
 <script>
 {
 const KEY=(()=>{const g=()=>(crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join(''));try{let k=localStorage.getItem('fk-key');if(!k){k=g();localStorage.setItem('fk-key',k)}return k}catch(e){return g()}})();
@@ -88,12 +261,17 @@ const names=t=>[...new Set(String(t||'').split(/[、，,;；\/／\n]/).map(clean
 const one=n=>f.querySelector(`[name=${n}]:checked`)?.value||'',many=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(e=>e.value).join('、');
 const text=r=>TAG+'\n'+K.filter(([k])=>r[k]).map(([k,l])=>l+'：'+r[k]).join('\n');
 
- 
+/* 導覽列：捲過主圖頂端後變實底 */
+const nav=$('nav'),solid=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',solid,{passive:true});solid();
+
+/* 表單 */
 let own=[];
 const read=()=>{const a={n:clean($('n').value),join:one('join')};return a.join===NO?a:{...a,comp:one('bring')==='會攜伴'?names($('w').value).filter(x=>x!==a.n).join('、'):'',dates:many('dates'),budget:one('budget'),room:one('room'),mate:clean($('m').value),go:[many('go'),...own].filter(Boolean).join('、'),note:clean($('x').value)}};
+const need=()=>{const j=one('join'),a=[];if(!clean($('n').value))a.push('名字');if(!j)a.push('要不要去');if(j!==NO){if(!one('bring'))a.push('會不會攜伴');else if(one('bring')==='會攜伴'&&!names($('w').value).length)a.push('要帶誰');if(!many('dates'))a.push('日期')}return a};
+const prog=()=>{const a=need(),total=one('join')===NO?2:4;$('pgb').style.width=(Math.max(0,total-a.length)/total*100)+'%';$('pgt').innerHTML=a.length?'還差：<b>'+a.join('、')+'</b>':'<b>都填好了</b>，可以送出'};
 const sync=()=>{f.querySelectorAll('label input').forEach(e=>e.parentNode.classList.toggle('on',e.checked));const no=one('join')===NO,c=names($('w').value);
  $('br').hidden=$('trip').hidden=no;$('who').hidden=no||one('bring')!=='會攜伴';
- $('w-n').innerHTML=(c.length?`<b>共帶 ${c.length} 人：${esc(c.join('、'))}</b><br>`:'')+'<small>請寫名字，不要只寫「老婆」或「朋友」。你幫他報名後，他就不用再填。</small>'};
+ $('w-n').innerHTML=(c.length?`<b>共帶 ${c.length} 人：${esc(c.join('、'))}</b><br>`:'')+'請寫名字，不要只寫「老婆」或「朋友」。你幫他報名後，他就不用再填。';prog()};
 const drawOwn=()=>{$('pls').replaceChildren(...own.map(p=>{const d=document.createElement('div'),x=document.createElement('button');d.className='own';x.type='button';x.textContent='×';x.setAttribute('aria-label','移除 '+p);x.onclick=()=>{own=own.filter(q=>q!==p);drawOwn();$('np').focus()};d.append(p,x);return d}));sync()};
 const addPlace=()=>{const p=clean($('np').value.replace(/、/g,' ')),m=$('np-msg');m.textContent='';if(!p)return;const h=[...f.querySelectorAll('[name=go]')].find(e=>e.value===p);
  if(h)h.checked=true;else if(own.length>=10&&!own.includes(p)){m.textContent='最多可以新增 10 個地方。';return}else if(!own.includes(p))own.push(p);$('np').value='';drawOwn()};
@@ -110,11 +288,11 @@ const check=()=>{addPlace();const r=read(),go=r.join===YES;
  if(go&&!r.dates)return fail($('dt'),'請至少選一個日期；都不行的話，請選「這三個日期都不行」。');clear();return r};
 f.addEventListener('submit',e=>{e.preventDefault();const r=check();if(!r)return;const b=$('cp');$('fe').textContent='';b.disabled=true;b.textContent='送出中…';
  const end=()=>{b.disabled=false;b.textContent='送出報名'};
- fetch(API,{method:'POST',body:JSON.stringify({...r,k:KEY})}).then(x=>x.json()).then(j=>{if(!j.ok)throw{m:j.error};(()=>{end();$('msg').textContent=r.join===YES?'報名完成！':'收到，這次先不算你。';$('sum').textContent=text(r).split('\n').slice(1).join('\n');f.hidden=true;$('out').hidden=false;$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'center'})})()})
+ fetch(API,{method:'POST',body:JSON.stringify({...r,k:KEY})}).then(x=>x.json()).then(j=>{if(!j.ok)throw{m:j.error};end();$('msg').textContent=r.join===YES?'報名完成，福岡見！':'收到，這次先不算你。';$('sum').textContent=text(r).split('\n').slice(1).join('\n');f.hidden=true;$('out').hidden=false;$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'center'})})
  .catch(e=>{end();$('fe').textContent=e&&e.m?e.m:'沒有送出成功，請檢查網路後再按一次。你填的內容還在。'})});
 $('again').onclick=()=>{$('out').hidden=true;f.hidden=false;$('cp').textContent='重新送出';$('n').focus({preventScroll:true});f.scrollIntoView()};
+$('share').onclick=async()=>{const b=$('share'),u=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'2027 福岡五天四夜',text:'一起去福岡！一分鐘線上報名：',url:u});return}await navigator.clipboard.writeText(u);b.textContent='已複製，貼到 LINE 就好'}catch(e){if(e&&e.name==='AbortError')return;b.textContent=u}};
 drawOwn();
-
 }
 </script>
 </body></html>
